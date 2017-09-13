@@ -15,7 +15,7 @@ Credits to  racquel.n.soberano@accenture.com  for doing the Proof of Concept on 
 -  disable iptables, firewalld, and selinux (/etc/sysconfig/selinux ) services/daemon
 -  assuming you installed  docker-compose and docker service/daemon are already installed
 -  assuming you already cloned the repo 
-                  git clone https://github.com/Accenture/adop-docker-compose
+                   (git clone https://github.com/Accenture/adop-docker-compose)
 
 
 ## **fix environment variables first:**
