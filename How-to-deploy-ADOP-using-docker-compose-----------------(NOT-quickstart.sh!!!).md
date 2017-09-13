@@ -74,9 +74,9 @@ docker-compose -f docker-compose.yml -f etc/volumes/local/default.yml up -d     
 ## **TO REMOVE VOLUMES**
 
 
-docker volume ls | awk {'print $2'}      (lists second column of docker VOLUME list)
+        docker volume ls | awk {'print $2'}      (lists second column of docker VOLUME list)
 
-docker volume rm `docker volume ls | awk {'print $2'}`      (actual DELETE of volumes)
+        docker volume rm `docker volume ls | awk {'print $2'}`      (actual DELETE of volumes)
 
 
 
