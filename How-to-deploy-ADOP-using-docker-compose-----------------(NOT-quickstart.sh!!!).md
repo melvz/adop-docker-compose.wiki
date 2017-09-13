@@ -29,7 +29,7 @@ source credentials.generate.sh
 
 cat platform.secrets.sh
 
-vim platform.secrets.sh     (edit)
+vim platform.secrets.sh     (edit the INITIAL_ADMIN_USER value)
 
 source platform.secrets.sh     (sourced)
 
