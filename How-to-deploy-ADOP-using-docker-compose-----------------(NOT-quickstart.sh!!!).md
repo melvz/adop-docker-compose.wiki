@@ -58,9 +58,9 @@ docker-compose -f docker-compose.yml -f etc/volumes/local/default.yml up -d
 docker ps -a  (check if all containers are running)  (ignore  RESTARTING for "registry")
 
 
-curl ifconfig.co   (checking if the TARGET HOST variable is defined)
+curl ifconfig.co   (to obtain the PUBLIC IP the server)
 
-export TARGET_HOST=52.165.226.253  (export the target host variable)
+export TARGET_HOST=public IP     (export the target host variable)
 
 docker-compose -f docker-compose.yml -f etc/volumes/local/default.yml up -d     (RUN again to pickup the PUBLIC IP)
 
