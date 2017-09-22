@@ -2,7 +2,7 @@
 
 # CONTEXT
 
-I started playing with OpenShift Origins since early September.  And playing on AWS has been a good playground for me.
+I started tinkering with OpenShift Origins since early September.  And playing on AWS has been a good playground for me.
 
 
 BUt here's a cranky observation while using the 2 EC2 VMs (1 Master and 1 Node):  the DNS resolver for the NODE dies every 24 hours.  I'm still yet to track down the root cause, but I have some workarounds.
