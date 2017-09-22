@@ -63,7 +63,7 @@ BUT the resolver cannot ping the EC2 internal IP, not even yahoo nor github!
 
      
 
-CLUE / HINT
+## CLUE / HINT:
 
 
      Process: 38809 ExecStart=/usr/bin/openshift start node --config=${CONFIG_FILE} $OPTIONS (code=exited, status=255)
