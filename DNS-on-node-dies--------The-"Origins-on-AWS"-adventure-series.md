@@ -54,12 +54,41 @@ So I visit the SHELL of node VM and found that the NODE service aint running.. s
 
 
 
+## ANALYSIS:
+
+
 REmember, iptables is allowing, and no SELINUX doing crazy stuff here.
-BUT the resolver cannot ping the EC2 internal IP, not yahoo nor github!
+
+BUT the resolver cannot ping the EC2 internal IP, not even yahoo nor github!
 
      
 
+CLUE / HINT
 
 
+     Process: 38809 ExecStart=/usr/bin/openshift start node --config=${CONFIG_FILE} $OPTIONS (code=exited, status=255)
+
+
+The startup script is using triggering openshift bin command, so it use config file variable set at:
+   
+     /etc/origin/node/node-config.yaml
+
+This abovementioned config file contains an entry that uses the EC2 internal IP.  
+
+
+
+I also tried to manually execute the node startup args:
+
+     # /usr/bin/openshift start node --config=/etc/origin/node/node-config.yaml --loglevel=2
+     I0922 03:33:10.936636   40167 start_node.go:251] Reading node configuration from /etc/origin/node/node-config.yaml
+     F0922 03:33:10.945137   40167 start_node.go:140] cannot fetch "default" cluster network: Get https://ip-10-10-0-
+     120.ec2.internal:8443/oapi/v1/clusternetworks/default: dial tcp: lookup ip-10-10-0-120.ec2.internal on 10.10.0.27:53: 
+     read udp 10.10.0.27:41494->10.10.0.27:53: read: connection refused
+     #
+
+
+So there's the hint!  The Node's hostname and internal IP cannot be reached!
+
+So i tried pinging the internal IP and no dough  -->   RESOLVER issue!
 ~
 
